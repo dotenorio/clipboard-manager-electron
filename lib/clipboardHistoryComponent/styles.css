@@ -1,6 +1,8 @@
 body {
     font-family: Verdana, Geneva, Tahoma, sans-serif;
     background: #000;
+    margin: 0;
+    padding: 5px;
 }
   
 .item {
@@ -8,13 +10,47 @@ body {
     color: white;
     background: #5f5555;
     margin: 5px;
-    padding: 5px;
+    padding: 8px;
     word-wrap: break-word;
     border-radius: 3px;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
 }
 
 .item:hover, .item.active{
     cursor: pointer;
     border: 1px solid red;
+}
+
+.item.pinned {
+    border-color: #ffd700;
+    background: #6b5b45;
+}
+
+.star-btn {
+    color: #888;
+    font-size: 18px;
+    cursor: pointer;
+    user-select: none;
+    flex-shrink: 0;
+    line-height: 1;
+    padding-top: 2px;
+}
+
+.star-btn:hover {
+    color: #ffd700;
+    transform: scale(1.2);
+    transition: all 0.2s;
+}
+
+.star-btn.pinned {
+    color: #ffd700;
+}
+
+.item-text {
+    flex: 1;
+    word-wrap: break-word;
+    word-break: break-all;
 }
   
