@@ -26,8 +26,28 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npx electron-builder --config ./electron-builder.yml --publish always
+      - name: Build and publish (Linux, macOS)
+        if: runner.os != 'Windows'
+        run: npx electron-builder --config ./electron-builder.yml --publish always
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # No signing certificates yet: build unsigned.
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      # On Windows the zip is built in a second pass with normal compression.
+      # Maximum zip compression took about 10 minutes for a 0.2% smaller file,
+      # while the installer (7z inside NSIS) is both smaller and faster at
+      # maximum, so it keeps the setting from electron-builder.yml.
+      - name: Build and publish installer (Windows)
+        if: runner.os == 'Windows'
+        shell: bash
+        run: npx electron-builder --win nsis --publish always
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - name: Build and publish zip (Windows)
+        if: runner.os == 'Windows'
+        shell: bash
+        run: npx electron-builder --win zip --prepackaged dist/win-unpacked -c.compression=normal --publish always
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
