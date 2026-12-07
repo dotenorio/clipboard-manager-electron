@@ -1,0 +1,21 @@
+# Opens pull requests to keep dependencies up to date. Each one runs CI and
+# the Build workflow, so the installers can be downloaded and tested before
+# merging.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      # Electron gets its own pull request: it is the one worth testing by hand.
+      electron:
+        patterns: [electron]
+      build-tools:
+        patterns: [electron-builder, eslint, neostandard]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
