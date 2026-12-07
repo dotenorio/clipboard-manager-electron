@@ -1,0 +1,48 @@
+name: Build
+
+# Builds installers for every pull request so they can be tested before a
+# release. Download them from the run's "Artifacts" section.
+# macOS is built only by the Release workflow: GitHub's macOS runners are
+# often unavailable and would leave pull requests marked as failed.
+on:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            name: windows
+          - os: ubuntu-latest
+            name: linux
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # Normal compression: these builds are only for testing, and maximum
+      # compression more than doubles the Windows build time.
+      # electron-builder.yml is loaded by default; `-c` is short for --config,
+      # so passing --config as well would make it read `.compression=normal`
+      # as a file name. Bash on every OS: PowerShell, the Windows default,
+      # splits `-c.compression=normal` into two arguments.
+      - run: npx electron-builder --publish never -c.compression=normal
+        shell: bash
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - uses: actions/upload-artifact@v7
+        with:
+          name: clipboard-manager-electron-${{ matrix.name }}
+          path: |
+            dist/*.exe
+            dist/*.AppImage
+            dist/*.deb
+            dist/*.rpm
+          if-no-files-found: error
+          retention-days: 14

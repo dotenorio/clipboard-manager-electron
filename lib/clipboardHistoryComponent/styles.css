@@ -1,20 +1,32 @@
 body {
-    font-family: Verdana, Geneva, Tahoma, sans-serif;
-    background: #000;
-}
-  
-.item {
-    border: 1px solid rgb(135, 203, 226);
-    color: white;
-    background: #5f5555;
-    margin: 5px;
-    padding: 5px;
-    word-wrap: break-word;
-    border-radius: 3px;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  background: #000;
+  margin: 0;
 }
 
-.item:hover, .item.active{
-    cursor: pointer;
-    border: 1px solid red;
+#clipHistory {
+  overflow-y: auto;
+  height: 100vh;
+  outline: none;
 }
-  
+
+.item {
+  border: 1px solid rgb(135, 203, 226);
+  color: white;
+  background: #5f5555;
+  margin: 5px;
+  padding: 5px;
+  word-wrap: break-word;
+  white-space: pre-wrap;
+  border-radius: 3px;
+}
+
+.item.blank {
+  height: 15px;
+}
+
+.item:hover,
+.item.active {
+  cursor: pointer;
+  border: 1px solid red;
+}

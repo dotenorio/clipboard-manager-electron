@@ -1,0 +1,33 @@
+name: Release
+
+# Builds installers for every OS and attaches them to a draft GitHub release
+# named after the version in package.json. Start it from the Actions tab
+# ("Run workflow") or by pushing a tag like v4.0.0. Review the draft and
+# publish it on GitHub; publishing creates the tag if it does not exist yet.
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx electron-builder --config ./electron-builder.yml --publish always
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # No signing certificates yet: build unsigned.
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'

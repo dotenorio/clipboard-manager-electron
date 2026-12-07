@@ -1,26 +1,25 @@
 {
   "name": "clipboard-manager-electron",
-  "version": "3.6.5",
+  "version": "4.0.0",
   "description": "A clipboard manager built with Electron",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "lint": "standard --fix",
+    "test": "node --test",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
     "build": "electron-builder -p never --config ./electron-builder.yml"
   },
   "author": "Fernando M. Tenório <dotenorio@gmail.com> (https://blog.dotenorio.com)",
   "license": "MIT",
   "dependencies": {
-    "auto-launch": "^5.0.5",
-    "lodash": "^4.17.20",
-    "lowdb": "^1.0.0",
-    "node-notifier": "^8.0.0"
+    "auto-launch": "^5.0.6"
   },
   "devDependencies": {
-    "electron": "^18.3.7",
-    "electron-builder": "^22.8.0",
-    "standard": "^14.3.4"
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0",
+    "eslint": "^10.16.0",
+    "neostandard": "^0.14.2"
   },
   "repository": {
     "type": "git",
@@ -36,11 +35,5 @@
   "bugs": {
     "url": "https://github.com/dotenorio/clipboard-manager-electron/issues"
   },
-  "homepage": "https://github.com/dotenorio/clipboard-manager-electron#readme",
-  "standard": {
-    "globals": [
-      "title",
-      "win"
-    ]
-  }
+  "homepage": "https://github.com/dotenorio/clipboard-manager-electron#readme"
 }

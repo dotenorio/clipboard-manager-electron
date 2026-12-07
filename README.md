@@ -1,11 +1,14 @@
-[![Build Status](https://travis-ci.org/dotenorio/clipboard-manager-electron.svg?branch=master)](https://travis-ci.org/dotenorio/clipboard-manager-electron)
+[![CI](https://github.com/dotenorio/clipboard-manager-electron/actions/workflows/ci.yml/badge.svg)](https://github.com/dotenorio/clipboard-manager-electron/actions/workflows/ci.yml)
 
 # Clipboard Manager Electron
-A clipboard manager built with Electron
+
+A clipboard manager built with Electron. It lives in your system tray, remembers
+what you copy and lets you copy it again with a click or a shortcut.
+Works on Windows, Linux and macOS.
 
 **Preview Windows**
 
-![Preview Windows 10](https://i.imgur.com/bvkouHc.pngg)
+![Preview Windows 10](https://i.imgur.com/bvkouHc.png)
 
 **Preview Linux Ubuntu 19.10**
 
@@ -15,91 +18,59 @@ A clipboard manager built with Electron
 
 ![Preview MacOS](https://i.imgur.com/UAQhg4U.png)
 
-_the icon are BIG, it's wrong. Help me on the issue #21_
+## Download
 
-## Shortcuts (BETA)
+Get the installer for your system from the
+[latest release](https://github.com/dotenorio/clipboard-manager-electron/releases/latest).
 
-Now we have some shortcuts, but it is on beta state. Test and give me a feedback, thanks!
+The builds are not code-signed yet:
 
-* `CmdOrCtrl+Shift+0` ~ get copied item on position #1
-* `CmdOrCtrl+Shift+1` ~ get copied item on position #2
-* `CmdOrCtrl+Shift+2` ~ get copied item on position #3
-* `CmdOrCtrl+Shift+3` ~ get copied item on position #4
-* `CmdOrCtrl+Shift+4` ~ get copied item on position #5
-* `CmdOrCtrl+Shift+5` ~ get copied item on position #6
-* `CmdOrCtrl+Shift+6` ~ get copied item on position #7
-* `CmdOrCtrl+Shift+7` ~ get copied item on position #8
-* `CmdOrCtrl+Shift+8` ~ get copied item on position #9
-* `CmdOrCtrl+Shift+9` ~ get copied item on position #10
-* `CmdOrCtrl+Shift+Y` ~ focus clipboard-manager-electron _(only for windows)_
-* `CmdOrCtrl+Shift+L` ~ open window with clipboard history _(by @savannahar68)_
+* **Windows** shows a SmartScreen warning: click *More info* → *Run anyway*.
+* **macOS** may say the app is damaged. Move it to Applications and run
+  `xattr -cr /Applications/clipboard-manager-electron.app` once.
 
-## Windows
+## Shortcuts
 
-### How to do a Windown build (You can go with either Yarn build or Npm build) 
-#### Yarn Build
+* `CmdOrCtrl+Shift+0` … `CmdOrCtrl+Shift+9`: copy clip #1 (newest) … #10
+* `CmdOrCtrl+Shift+L`: open a window with the whole clipboard history (by @savannahar68)
+* `CmdOrCtrl+Shift+Y`: open the tray menu _(Windows and macOS)_
 
-```
-$ git clone https://github.com/dotenorio/clipboard-manager-electron.git
-$ cd clipboard-manager-electron
-$ yarn
-$ yarn build --win
-```
-#### NPM build
-```
-$ git clone https://github.com/dotenorio/clipboard-manager-electron.git
-$ cd clipboard-manager-electron
-$ npm install
-$ npm run build -- --win
-```
+If another app already uses one of these shortcuts, it is skipped and a warning is logged.
 
-Go to folder `dist` and execute the `clipboard-manager-electron X.X.X.exe` or `clipboard-manager-electron Setup X.X.X.exe` and be happy.
+## Development
 
-## Linux
-
-### How to do a Linux build (You can go with either Yarn build or Npm build)
-#### Yarn Build
+You need [Node.js](https://nodejs.org/) 22 or newer.
 
 ```
-$ git clone https://github.com/dotenorio/clipboard-manager-electron.git
-$ cd clipboard-manager-electron
-$ yarn
-$ yarn build --linux
+git clone https://github.com/dotenorio/clipboard-manager-electron.git
+cd clipboard-manager-electron
+npm install
+npm start
 ```
 
-#### NPM build
-```
-$ git clone https://github.com/dotenorio/clipboard-manager-electron.git
-$ cd clipboard-manager-electron
-$ npm install
-$ npm run build -- --linux
-```
+* `npm test`: unit tests
+* `npm run lint`: ESLint ([neostandard](https://github.com/neostandard/neostandard) style)
 
-Go to folder `dist/` and execute the `clipboard-manager-electron_X.X.X_<arch>.deb` or `clipboard-manager-electron_X.X.X_<arch>.rpm` and be happy.
+### Build installers
 
-## Mac
-
-### How to do a Mac build (You can go with either Yarn build or Npm build)
-#### Yarn Build
 ```
-$ git clone https://github.com/dotenorio/clipboard-manager-electron.git
-$ cd clipboard-manager-electron
-$ yarn
-$ yarn build --mac
+npm run build -- --win     # NSIS installer and portable .exe
+npm run build -- --linux   # AppImage, .deb and .rpm
+npm run build -- --mac     # .dmg (must run on a Mac)
 ```
 
-#### NPM build
-```
-$ git clone https://github.com/dotenorio/clipboard-manager-electron.git
-$ cd clipboard-manager-electron
-$ npm install
-$ npm run build -- --mac
-```
+The files end up in `dist/`.
 
-Go to folder `dist` and execute the `clipboard-manager-electron-X.X.X.dmg` and be happy.
+### Release
 
-## Releases
+1. Bump `version` in `package.json` and merge it into `master`.
+2. On GitHub, open *Actions* → *Release* → *Run workflow* (or push a tag like `v4.0.0`).
+3. The workflow builds every platform and attaches the files to a draft release.
+   Review it and publish it.
 
-### Download latest release
+Every pull request also builds installers: download them from the *Build* run's
+*Artifacts* to test before releasing.
 
-If don´t want do a build, you can download the [latest release](https://github.com/dotenorio/clipboard-manager-electron/releases/latest)!
+## Upgrading from 3.x
+
+Your history and settings are kept: 4.x reads the same `copied.json` file.
