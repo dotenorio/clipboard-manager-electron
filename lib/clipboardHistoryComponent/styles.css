@@ -160,6 +160,19 @@ mark {
   padding-top: 2px;
 }
 
+#more {
+  margin: 0;
+  padding: 6px 16px;
+  color: var(--muted);
+  font-size: 11px;
+  text-align: center;
+  border-top: 1px solid var(--border);
+}
+
+#more[hidden] {
+  display: none;
+}
+
 #empty {
   flex: 1;
   display: flex;
