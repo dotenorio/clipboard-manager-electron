@@ -1,0 +1,74 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f6f6f7;
+  --text: #1d1d20;
+  --muted: #6e6e76;
+  --accent: #2f7de1;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1c1c1f;
+    --text: #ececef;
+    --muted: #8e8e96;
+    --accent: #4c94ff;
+  }
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: var(--bg);
+  color: var(--text);
+  font: 13px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif;
+  user-select: none;
+}
+
+img {
+  margin-bottom: 12px;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.2));
+}
+
+h1 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+p {
+  margin: 2px 24px;
+}
+
+.version {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.tagline {
+  margin-top: 14px;
+}
+
+a {
+  margin-top: 14px;
+  padding: 6px 14px;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+a:hover {
+  filter: brightness(1.1);
+}
+
+.copyright {
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 11px;
+}

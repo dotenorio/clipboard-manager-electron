@@ -22,6 +22,10 @@ Works on Windows, Linux and macOS.
 
 Get the installer for your system from the
 [latest release](https://github.com/dotenorio/clipboard-manager-electron/releases/latest).
+On Windows there is also a `.zip`: extract it anywhere and run the `.exe`, no installation needed.
+
+To update, just run the new version: it replaces the one that is running.
+Launching the app while it is already running opens the history window.
 
 The builds are not code-signed yet:
 

@@ -34,6 +34,7 @@ jobs:
           name: clipboard-manager-electron-${{ matrix.name }}
           path: |
             dist/*.exe
+            dist/*.zip
             dist/*.AppImage
             dist/*.deb
             dist/*.rpm

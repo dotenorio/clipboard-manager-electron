@@ -12,7 +12,9 @@ win:
   target:
     - target: nsis
       arch: [x64]
-    - target: portable
+    # Unzip-and-run instead of a "portable" .exe: that one extracts itself to
+    # %TEMP% and runs from there, which company policies often block.
+    - target: zip
       arch: [x64]
 linux:
   category: Utility
