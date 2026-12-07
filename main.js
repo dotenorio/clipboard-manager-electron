@@ -2,7 +2,7 @@
 
 const path = require('node:path')
 const { DatabaseSync } = require('node:sqlite')
-const { app, clipboard, globalShortcut, Notification } = require('electron')
+const { app, clipboard, globalShortcut, Notification, systemPreferences } = require('electron')
 const { createStore } = require('./lib/store')
 const { createHistory, DEFAULT_LIMIT } = require('./lib/history')
 const { createAutoLaunch } = require('./lib/auto_launch')
@@ -10,9 +10,12 @@ const { createTray } = require('./lib/tray')
 const { setupWindows } = require('./lib/windows')
 const { registerShortcuts } = require('./lib/shortcuts')
 const { isNewer } = require('./lib/version')
+const { createPaster } = require('./lib/paste')
 
 const title = 'Clipboard Manager Electron'
 const POLL_INTERVAL_MS = 500
+// Time for the focus to return to the previous application before pasting.
+const FOCUS_DELAY_MS = 150
 // How long a new launch waits for an older running copy to quit.
 const HANDOVER_TIMEOUT_MS = 3000
 
@@ -71,7 +74,8 @@ function start () {
   const store = createStore(path.join(app.getPath('userData'), 'copied.json'), {
     autoLaunch: true,
     firstTime: false,
-    copiedQty: DEFAULT_LIMIT
+    copiedQty: DEFAULT_LIMIT,
+    pasteOnSelect: true
   })
   const db = new DatabaseSync(path.join(app.getPath('userData'), 'history.db'))
   db.exec('PRAGMA journal_mode = WAL')
@@ -79,16 +83,30 @@ function start () {
   migrateJsonHistory(store, history)
   const autoLaunch = createAutoLaunch({ name: title, store })
 
+  const paste = createPaster({
+    scriptDir: app.getPath('userData'),
+    isTrusted: () => systemPreferences.isTrustedAccessibilityClient(true)
+  })
+
   const { openAbout, openHistory } = setupWindows({
     title,
     history,
-    onSelect: (text) => clipboard.writeText(text)
+    pasteEnabled: () => store.get('pasteOnSelect') === true,
+    onSelect: async (text, { paste: wantsPaste }) => {
+      await clipboard.writeText(text)
+      if (!wantsPaste || store.get('pasteOnSelect') !== true) return
+      // On macOS the previous application only gets the focus back once we hide.
+      if (process.platform === 'darwin') app.hide()
+      await new Promise((resolve) => setTimeout(resolve, FOCUS_DELAY_MS))
+      if (!(await paste())) explainPasteOnce(store)
+    }
   })
 
   const { tray, refresh } = createTray({
     title,
     history,
     autoLaunch,
+    settings: store,
     onAbout: openAbout,
     onOpenHistory: () => openHistory(),
     onQuit: () => app.quit()
@@ -140,6 +158,17 @@ async function watchClipboard (history, onChange) {
       busy = false
     }
   }, POLL_INTERVAL_MS)
+}
+
+/** Tells the user, once, why choosing a clip copied it without pasting it. */
+function explainPasteOnce (store) {
+  if (store.get('pasteHelpShown')) return
+  store.set('pasteHelpShown', true)
+  const body = {
+    darwin: 'To paste automatically, allow Clipboard Manager Electron in System Settings → Privacy & Security → Accessibility.',
+    win32: 'Windows did not allow sending the paste keystroke. Press Ctrl+V to paste.'
+  }[process.platform] || 'To paste automatically, install xdotool (X11) or wtype (Wayland). Press Ctrl+V to paste.'
+  if (Notification.isSupported()) new Notification({ title: 'Copied, not pasted', body }).show()
 }
 
 function welcome (tray) {

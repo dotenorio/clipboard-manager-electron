@@ -42,7 +42,20 @@ is one search away with `CmdOrCtrl+Shift+L`.
 
 * `CmdOrCtrl+Shift+0` … `CmdOrCtrl+Shift+9`: copy clip #1 (newest) … #10
 * `CmdOrCtrl+Shift+L`: open a window with the whole clipboard history (by @savannahar68).
-  Type to search, `↑` `↓` to move, `Enter` to copy, `Esc` to close.
+  Type to search, `↑` `↓` to move, `Esc` to close. `Enter` or a click pastes the clip into
+  the application you were using; `Shift+Enter` only copies it.
+
+### Pasting into other applications
+
+Pasting needs a helper that can press `Ctrl+V` (`Cmd+V`) for you:
+
+* **Windows:** built in.
+* **macOS:** allow the app in *System Settings → Privacy & Security → Accessibility*
+  (it asks the first time).
+* **Linux:** install `xdotool` (X11) or `wtype` (Wayland).
+
+Without it, choosing a clip only copies it. To always copy only, turn off
+*Paste when choosing from search* in the tray menu.
 * `CmdOrCtrl+Shift+Y`: open the tray menu _(Windows and macOS)_
 
 If another app already uses one of these shortcuts, it is skipped and a warning is logged.
