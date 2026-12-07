@@ -13,7 +13,35 @@ permissions:
   contents: write
 
 jobs:
+  # Creates the draft before the builds start. Without it, the three build
+  # jobs race and each may create its own draft for the same version.
+  draft:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Create the draft release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          version=$(node -p "require('./package.json').version")
+          tag="v$version"
+          states=$(gh api "repos/$GITHUB_REPOSITORY/releases" --paginate \
+            --jq ".[] | select(.tag_name == \"$tag\") | .draft")
+          if echo "$states" | grep -q false; then
+            echo "::error::Release $tag is already published, so the builds could not attach files to it. Delete it (the tag can stay) and run again."
+            exit 1
+          fi
+          drafts=$(echo "$states" | grep -c true || true)
+          if [ "$drafts" -gt 1 ]; then
+            echo "::error::There are $drafts drafts for $tag. Delete all but one and run again."
+            exit 1
+          fi
+          if [ "$drafts" -eq 0 ]; then
+            gh release create "$tag" --draft --title "$version" --notes "" --target "$GITHUB_SHA"
+          fi
+
   build:
+    needs: draft
     strategy:
       fail-fast: false
       matrix:
