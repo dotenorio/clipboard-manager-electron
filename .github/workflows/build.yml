@@ -30,8 +30,10 @@ jobs:
       # compression more than doubles the Windows build time.
       # electron-builder.yml is loaded by default; `-c` is short for --config,
       # so passing --config as well would make it read `.compression=normal`
-      # as a file name.
+      # as a file name. Bash on every OS: PowerShell, the Windows default,
+      # splits `-c.compression=normal` into two arguments.
       - run: npx electron-builder --publish never -c.compression=normal
+        shell: bash
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
       - uses: actions/upload-artifact@v7
