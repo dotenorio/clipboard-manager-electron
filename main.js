@@ -1,6 +1,7 @@
 'use strict'
 
 const path = require('node:path')
+const { DatabaseSync } = require('node:sqlite')
 const { app, clipboard, globalShortcut, Notification } = require('electron')
 const { createStore } = require('./lib/store')
 const { createHistory, DEFAULT_LIMIT } = require('./lib/history')
@@ -65,15 +66,17 @@ function start () {
   if (process.platform === 'darwin') app.dock?.hide()
   if (process.platform === 'win32') app.setAppUserModelId('com.electron.clipboard-manager-electron')
 
-  // Same file and keys as v3, so existing history survives the upgrade.
-  // `firstTime: true` means the welcome notice was already shown.
+  // Settings stay in the JSON file v3 used; `firstTime: true` means the
+  // welcome notice was already shown. Clips live in SQLite.
   const store = createStore(path.join(app.getPath('userData'), 'copied.json'), {
-    copied: [],
     autoLaunch: true,
     firstTime: false,
     copiedQty: DEFAULT_LIMIT
   })
-  const history = createHistory(store)
+  const db = new DatabaseSync(path.join(app.getPath('userData'), 'history.db'))
+  db.exec('PRAGMA journal_mode = WAL')
+  const history = createHistory({ db, settings: store })
+  migrateJsonHistory(store, history)
   const autoLaunch = createAutoLaunch({ name: title, store })
 
   const { openAbout, openHistory } = setupWindows({
@@ -87,6 +90,7 @@ function start () {
     history,
     autoLaunch,
     onAbout: openAbout,
+    onOpenHistory: () => openHistory(),
     onQuit: () => app.quit()
   })
 
@@ -102,6 +106,18 @@ function start () {
     // Point start-with-system at this copy, in case the app was moved or updated.
     autoLaunch.enable()
   }
+}
+
+/**
+ * Up to 4.0 the clips were kept in copied.json, oldest first. Move them into
+ * the database once, then drop them from the JSON file so "Clear clipboard
+ * history" really clears everything.
+ */
+function migrateJsonHistory (store, history) {
+  const legacy = store.get('copied')
+  if (!Array.isArray(legacy)) return
+  if (legacy.length > 0 && history.count() === 0) history.importOldestFirst(legacy)
+  store.set('copied', undefined)
 }
 
 /** Polls the clipboard and records every new text. */

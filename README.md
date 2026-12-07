@@ -33,6 +33,15 @@ The builds are not code-signed yet:
 * **macOS** may say the app is damaged. Move it to Applications and run
   `xattr -cr /Applications/clipboard-manager-electron.app` once.
 
+## History
+
+Clips are kept in a SQLite database (`history.db` in the app's data folder) and
+never leave your computer. Choose how many to keep in the tray menu, from 10 up
+to *Unlimited*; searching stays fast with tens of thousands of clips.
+
+The tray menu lists the 10 newest clips and 30 more in a submenu. Everything else
+is one search away with `CmdOrCtrl+Shift+L`.
+
 ## Shortcuts
 
 * `CmdOrCtrl+Shift+0` … `CmdOrCtrl+Shift+9`: copy clip #1 (newest) … #10
@@ -78,4 +87,5 @@ Every pull request also builds installers: download them from the *Build* run's
 
 ## Upgrading from 3.x
 
-Your history and settings are kept: 4.x reads the same `copied.json` file.
+Your history and settings are kept. 4.0 reads the same `copied.json` file; from
+4.1 on, the clips in it are moved into `history.db` the first time the app starts.
