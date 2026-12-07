@@ -87,5 +87,9 @@ Every pull request also builds installers: download them from the *Build* run's
 
 ## Upgrading from 3.x
 
-Your history and settings are kept. 4.0 reads the same `copied.json` file; from
-4.1 on, the clips in it are moved into `history.db` the first time the app starts.
+Your history and settings are kept: the first time 4.x starts, it moves the clips
+from `copied.json` into `history.db`.
+
+A running 3.x copy cannot hand over to a newer version: quit it from the tray
+before starting 4.x for the first time. From 4.x on, starting a newer version
+replaces the one that is running.
