@@ -1,32 +1,36 @@
 appId: com.electron.clipboard-manager-electron
 productName: clipboard-manager-electron
 copyright: dotenorio
+files:
+  - main.js
+  - index.html
+  - lib/**/*
+  - icons/**/*
+  - package.json
 win:
   icon: icons/icon.ico
   target:
     - target: nsis
-      arch:
-        - x64
-        - ia32
+      arch: [x64, arm64]
     - target: portable
-      arch:
-        - x64
-        - ia32
+      arch: [x64]
 linux:
   category: Utility
-  icon: icons/icon.icns
+  icon: icons/1024x1024.png
   target:
+    - target: AppImage
+      arch: [x64, arm64]
     - target: deb
-      arch:
-        - x64
-        - ia32
+      arch: [x64, arm64]
     - target: rpm
-      arch:
-        - x64
-        - ia32
+      arch: [x64]
 mac:
+  category: public.app-category.utilities
   icon: icons/icon.icns
   target:
     - target: dmg
+      arch: [x64, arm64]
+  extendInfo:
+    LSUIElement: true
 directories:
   output: dist
