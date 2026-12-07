@@ -7,11 +7,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Clipboard history</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="filter.js" defer></script>
   <script src="index.js" defer></script>
 </head>
 
 <body>
-  <div tabindex="0" id="clipHistory"></div>
+  <input id="search" type="search" placeholder="Search clips…" autocomplete="off" spellcheck="false" autofocus>
+  <div id="clipHistory" role="listbox" aria-label="Clipboard history"></div>
+  <p id="empty" hidden></p>
+  <footer>↑ ↓ to move · Enter to copy · Esc to close</footer>
 </body>
 
 </html>

@@ -32,7 +32,8 @@ The builds are not code-signed yet:
 ## Shortcuts
 
 * `CmdOrCtrl+Shift+0` … `CmdOrCtrl+Shift+9`: copy clip #1 (newest) … #10
-* `CmdOrCtrl+Shift+L`: open a window with the whole clipboard history (by @savannahar68)
+* `CmdOrCtrl+Shift+L`: open a window with the whole clipboard history (by @savannahar68).
+  Type to search, `↑` `↓` to move, `Enter` to copy, `Esc` to close.
 * `CmdOrCtrl+Shift+Y`: open the tray menu _(Windows and macOS)_
 
 If another app already uses one of these shortcuts, it is skipped and a warning is logged.

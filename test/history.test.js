@@ -82,3 +82,13 @@ test('labels are truncated and escaped for Windows menus', () => {
   assert.strictEqual(menuLabel('Tom & Jerry', 'win32'), 'Tom && Jerry')
   assert.strictEqual(menuLabel('Tom & Jerry', 'linux'), 'Tom & Jerry')
 })
+
+test('search matches every word, ignoring case and order', () => {
+  const { filterClips } = require('../lib/clipboardHistoryComponent/filter')
+  const clips = ['Hello World', 'git push origin', 'hello there', 'world peace']
+  assert.deepStrictEqual(filterClips(clips, ''), clips)
+  assert.deepStrictEqual(filterClips(clips, '  '), clips)
+  assert.deepStrictEqual(filterClips(clips, 'HELLO'), ['Hello World', 'hello there'])
+  assert.deepStrictEqual(filterClips(clips, 'world hello'), ['Hello World'])
+  assert.deepStrictEqual(filterClips(clips, 'nope'), [])
+})
