@@ -1,8 +1,11 @@
 name: Release
 
-# Push a tag like v4.0.0 to build installers for every OS and attach them
-# to a draft GitHub release. Review the draft and publish it by hand.
+# Builds installers for every OS and attaches them to a draft GitHub release
+# named after the version in package.json. Start it from the Actions tab
+# ("Run workflow") or by pushing a tag like v4.0.0. Review the draft and
+# publish it on GitHub; publishing creates the tag if it does not exist yet.
 on:
+  workflow_dispatch:
   push:
     tags: ['v*']
 

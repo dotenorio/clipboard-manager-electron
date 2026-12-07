@@ -63,15 +63,13 @@ The files end up in `dist/`.
 
 ### Release
 
-Bump `version` in `package.json`, then push a tag:
+1. Bump `version` in `package.json` and merge it into `master`.
+2. On GitHub, open *Actions* → *Release* → *Run workflow* (or push a tag like `v4.0.0`).
+3. The workflow builds every platform and attaches the files to a draft release.
+   Review it and publish it.
 
-```
-git tag v4.0.0
-git push origin v4.0.0
-```
-
-GitHub Actions builds every platform and attaches the files to a draft release.
-Review it and publish it on GitHub.
+Every pull request also builds installers: download them from the *Build* run's
+*Artifacts* to test before releasing.
 
 ## Upgrading from 3.x
 
