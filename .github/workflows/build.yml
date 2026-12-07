@@ -2,6 +2,8 @@ name: Build
 
 # Builds installers for every pull request so they can be tested before a
 # release. Download them from the run's "Artifacts" section.
+# macOS is built only by the Release workflow: GitHub's macOS runners are
+# often unavailable and would leave pull requests marked as failed.
 on:
   pull_request:
   workflow_dispatch:
@@ -16,8 +18,6 @@ jobs:
             name: windows
           - os: ubuntu-latest
             name: linux
-          - os: macos-latest
-            name: macos
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
@@ -38,6 +38,5 @@ jobs:
             dist/*.AppImage
             dist/*.deb
             dist/*.rpm
-            dist/*.dmg
           if-no-files-found: error
           retention-days: 14
