@@ -7,11 +7,35 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Clipboard history</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="filter.js" defer></script>
   <script src="index.js" defer></script>
 </head>
 
 <body>
-  <div tabindex="0" id="clipHistory"></div>
+  <header>
+    <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-3.5-3.5" />
+    </svg>
+    <input id="search" type="text" placeholder="Search clipboard history" autocomplete="off" spellcheck="false" autofocus>
+    <span id="count"></span>
+  </header>
+
+  <main id="clipHistory" role="listbox" aria-label="Clipboard history"></main>
+
+  <div id="empty" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="6" y="4" width="12" height="17" rx="2" />
+      <path d="M9 4V3h6v1" />
+    </svg>
+    <p></p>
+  </div>
+
+  <footer>
+    <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
+    <span><kbd>Enter</kbd> copy</span>
+    <span><kbd>Esc</kbd> close</span>
+  </footer>
 </body>
 
 </html>

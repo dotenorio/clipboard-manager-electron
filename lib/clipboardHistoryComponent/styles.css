@@ -1,32 +1,220 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f6f6f7;
+  --surface: #ffffff;
+  --text: #1d1d20;
+  --muted: #6e6e76;
+  --border: #e3e3e7;
+  --accent: #2f7de1;
+  --accent-soft: rgba(47, 125, 225, 0.12);
+  --mark: rgba(255, 196, 0, 0.45);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1c1c1f;
+    --surface: #26262a;
+    --text: #ececef;
+    --muted: #8e8e96;
+    --border: #34343a;
+    --accent: #4c94ff;
+    --accent-soft: rgba(76, 148, 255, 0.18);
+    --mark: rgba(255, 196, 0, 0.35);
+    --shadow: none;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
 body {
-  font-family: Verdana, Geneva, Tahoma, sans-serif;
-  background: #000;
+  height: 100%;
+}
+
+body {
   margin: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  font: 13px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  user-select: none;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.search-icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+#search {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+}
+
+#search::placeholder {
+  color: var(--muted);
+}
+
+#count {
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 #clipHistory {
+  flex: 1;
   overflow-y: auto;
-  height: 100vh;
-  outline: none;
+  padding: 6px;
+}
+
+#clipHistory[hidden] {
+  display: none;
 }
 
 .item {
-  border: 1px solid rgb(135, 203, 226);
-  color: white;
-  background: #5f5555;
-  margin: 5px;
-  padding: 5px;
-  word-wrap: break-word;
-  white-space: pre-wrap;
-  border-radius: 3px;
-}
-
-.item.blank {
-  height: 15px;
-}
-
-.item:hover,
-.item.active {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
   cursor: pointer;
-  border: 1px solid red;
+}
+
+.item.active {
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.key {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 0;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 20px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.key:not(:empty) {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  line-height: 18px;
+  box-shadow: var(--shadow);
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+.text.blank {
+  color: var(--muted);
+  font-style: italic;
+}
+
+mark {
+  background: var(--mark);
+  color: inherit;
+  border-radius: 2px;
+}
+
+.meta {
+  flex: none;
+  color: var(--muted);
+  font-size: 11px;
+  padding-top: 2px;
+}
+
+#empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--muted);
+}
+
+#empty[hidden] {
+  display: none;
+}
+
+#empty svg {
+  width: 36px;
+  height: 36px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+#empty p {
+  margin: 0;
+}
+
+footer {
+  display: flex;
+  gap: 16px;
+  padding: 8px 16px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 11px;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 18px;
+  margin-right: 3px;
+  padding: 0 4px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  font: inherit;
+  text-align: center;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border: 3px solid var(--bg);
+  border-radius: 6px;
 }

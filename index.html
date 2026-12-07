@@ -2,24 +2,17 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'">
-    <title>Clipboard Manager Electron</title>
-    <style>
-      body {
-        text-align: center;
-        font-family: Verdana, Geneva, Tahoma, sans-serif;
-        background-color: #7ea8ba;
-        color: #eef0e1;
-      }
-      h1 {
-        text-shadow: 2px 2px 4px #000;
-      }
-    </style>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; script-src 'self'; style-src 'self'">
+    <title>About Clipboard Manager Electron</title>
+    <link rel="stylesheet" href="lib/about.css">
     <script src="lib/about.js" defer></script>
   </head>
   <body>
-    <h1>Clipboard<br>Manager<br>Electron</h1>
-    <p>&copy; dotenorio.com</p>
-    <p>version <span id="version"></span></p>
+    <img src="icons/1024x1024.png" alt="" width="88" height="88">
+    <h1 id="name">Clipboard Manager Electron</h1>
+    <p class="version">Version <span id="version"></span></p>
+    <p class="tagline">Remembers what you copy, so you can paste it again.</p>
+    <a id="repo" target="_blank" rel="noopener">View on GitHub</a>
+    <p class="copyright">© dotenorio.com · MIT License</p>
   </body>
 </html>

@@ -1,27 +1,33 @@
 'use strict'
 
 const path = require('node:path')
-const { app, clipboard, dialog, globalShortcut, Notification } = require('electron')
+const { app, clipboard, globalShortcut, Notification } = require('electron')
 const { createStore } = require('./lib/store')
 const { createHistory, DEFAULT_LIMIT } = require('./lib/history')
 const { createAutoLaunch } = require('./lib/auto_launch')
 const { createTray } = require('./lib/tray')
 const { setupWindows } = require('./lib/windows')
 const { registerShortcuts } = require('./lib/shortcuts')
+const { isNewer } = require('./lib/version')
 
 const title = 'Clipboard Manager Electron'
 const POLL_INTERVAL_MS = 500
+// How long a new launch waits for an older running copy to quit.
+const HANDOVER_TIMEOUT_MS = 3000
 
-if (!app.requestSingleInstanceLock()) {
-  app.quit()
-} else {
-  app.on('second-instance', () => {
-    dialog.showMessageBox({
-      type: 'info',
-      title,
-      message: `An instance of ${title} is already open`,
-      buttons: ['Ok']
-    })
+// Set once the app is running: what to do when it is launched again.
+let onLaunchedAgain = () => {}
+
+acquireSingleInstanceLock().then((acquired) => {
+  if (!acquired) return app.quit()
+
+  app.on('second-instance', (event, argv, cwd, data) => {
+    if (data && isNewer(data.version, app.getVersion())) {
+      // A newer version is starting: step aside so it can take over.
+      app.quit()
+    } else {
+      onLaunchedAgain()
+    }
   })
 
   // This is a tray app: closing every window must not quit it.
@@ -30,6 +36,29 @@ if (!app.requestSingleInstanceLock()) {
   app.on('will-quit', () => globalShortcut.unregisterAll())
 
   app.whenReady().then(start)
+})
+
+/**
+ * Only one copy may run. If one is already running, it is told our version:
+ * an older copy quits and we take over, otherwise it shows its window and
+ * we give up after a short wait.
+ */
+function acquireSingleInstanceLock () {
+  const data = { version: app.getVersion() }
+  if (app.requestSingleInstanceLock(data)) return Promise.resolve(true)
+
+  return new Promise((resolve) => {
+    const started = Date.now()
+    const timer = setInterval(() => {
+      if (app.requestSingleInstanceLock(data)) {
+        clearInterval(timer)
+        resolve(true)
+      } else if (Date.now() - started > HANDOVER_TIMEOUT_MS) {
+        clearInterval(timer)
+        resolve(false)
+      }
+    }, 250)
+  })
 }
 
 function start () {
@@ -63,11 +92,15 @@ function start () {
 
   registerShortcuts({ history, tray, onOpenHistory: openHistory })
   watchClipboard(history, refresh)
+  onLaunchedAgain = openHistory
 
   if (!store.get('firstTime')) {
     welcome(tray)
     store.set('firstTime', true)
     autoLaunch.enable().then(refresh)
+  } else if (app.isPackaged && autoLaunch.isEnabled()) {
+    // Point start-with-system at this copy, in case the app was moved or updated.
+    autoLaunch.enable()
   }
 }
 
