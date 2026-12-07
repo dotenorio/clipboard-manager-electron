@@ -6,17 +6,13 @@ A clipboard manager built with Electron. It lives in your system tray, remembers
 what you copy and lets you copy it again with a click or a shortcut.
 Works on Windows, Linux and macOS.
 
-**Preview Windows**
+<p align="center">
+  <img src="docs/history-light.png" alt="Clipboard history window, light theme" width="49%">
+  <img src="docs/search-dark.png" alt="Searching the history, dark theme" width="49%">
+</p>
 
-![Preview Windows 10](https://i.imgur.com/bvkouHc.png)
-
-**Preview Linux Ubuntu 19.10**
-
-![Preview Linux Ubuntu 19.10](https://i.imgur.com/ohLfBdf.png)
-
-**Preview MacOS**
-
-![Preview MacOS](https://i.imgur.com/UAQhg4U.png)
+Press `CmdOrCtrl+Shift+L` to search everything you copied. The tray menu keeps the
+newest clips one click away.
 
 ## Download
 
