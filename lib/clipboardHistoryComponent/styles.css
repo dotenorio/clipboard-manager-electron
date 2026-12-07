@@ -203,6 +203,7 @@ mark {
 footer {
   display: flex;
   gap: 16px;
+  white-space: nowrap;
   padding: 8px 16px;
   border-top: 1px solid var(--border);
   color: var(--muted);
@@ -230,4 +231,8 @@ kbd {
   background: var(--border);
   border: 3px solid var(--bg);
   border-radius: 6px;
+}
+
+footer [hidden] {
+  display: none;
 }
